@@ -8,7 +8,10 @@ import (
 // mockStore implements Store for testing.
 type mockStore struct {
 	// hits maps each query hash key (string(bytes)) to a list of (songID, dbOffset) pairs.
-	hits           map[string][]struct{ songID string; dbOffset int }
+	hits map[string][]struct {
+		songID   string
+		dbOffset int
+	}
 	insertedCount  int
 	deletedSongIDs []string
 	insertErr      error
@@ -50,11 +53,17 @@ func (m *mockStore) DeleteHashes(songID string) error {
 // alignedMockStore creates a mockStore where all query hashes from the given
 // audio align at a fixed reference offset, producing high time-offset confidence.
 func alignedMockStore(hashes []Hash, songID string, refOffset int) *mockStore {
-	hits := make(map[string][]struct{ songID string; dbOffset int })
+	hits := make(map[string][]struct {
+		songID   string
+		dbOffset int
+	})
 	for _, h := range hashes {
 		key := string(h.Bytes)
 		// DBOffset = QueryOffset + refOffset → deltaT = refOffset for all hits
-		hits[key] = append(hits[key], struct{ songID string; dbOffset int }{
+		hits[key] = append(hits[key], struct {
+			songID   string
+			dbOffset int
+		}{
 			songID:   songID,
 			dbOffset: h.AnchorFrame + refOffset,
 		})
@@ -95,7 +104,10 @@ func TestMatch_noHits(t *testing.T) {
 	// none — the honesty-over-coverage contract). With an empty store there are no
 	// histogram hits, which is the no-match path under test: Match returns (nil, nil).
 	data := generateSineWAV(1000, 1.0, 44100)
-	store := &mockStore{hits: map[string][]struct{ songID string; dbOffset int }{}}
+	store := &mockStore{hits: map[string][]struct {
+		songID   string
+		dbOffset int
+	}{}}
 
 	result, err := Match(store, data)
 	if err != nil {
@@ -115,9 +127,15 @@ func TestMatch_belowThreshold(t *testing.T) {
 	}
 
 	// Only the first hash matches, at a single deltaT — confidence will be tiny.
-	hits := map[string][]struct{ songID string; dbOffset int }{}
+	hits := map[string][]struct {
+		songID   string
+		dbOffset int
+	}{}
 	firstKey := string(hashes[0].Bytes)
-	hits[firstKey] = []struct{ songID string; dbOffset int }{{"song-xyz", hashes[0].AnchorFrame + 5}}
+	hits[firstKey] = []struct {
+		songID   string
+		dbOffset int
+	}{{"song-xyz", hashes[0].AnchorFrame + 5}}
 
 	store := &mockStore{hits: hits}
 	result, err := Match(store, data)
@@ -158,9 +176,15 @@ func TestMatchRaw_returnsResultBelowThreshold(t *testing.T) {
 	}
 
 	// Only 1 hash aligns → confidence = 1/len(hashes), well below minConfidence.
-	hits := map[string][]struct{ songID string; dbOffset int }{}
+	hits := map[string][]struct {
+		songID   string
+		dbOffset int
+	}{}
 	firstKey := string(hashes[0].Bytes)
-	hits[firstKey] = []struct{ songID string; dbOffset int }{{"song-raw", hashes[0].AnchorFrame + 99}}
+	hits[firstKey] = []struct {
+		songID   string
+		dbOffset int
+	}{{"song-raw", hashes[0].AnchorFrame + 99}}
 	store := &mockStore{hits: hits}
 
 	result, err := MatchRaw(store, wav)
@@ -181,7 +205,10 @@ func TestIndexSong_idempotent(t *testing.T) {
 		data[i] = byte(i % 256)
 	}
 
-	store := &mockStore{hits: map[string][]struct{ songID string; dbOffset int }{}}
+	store := &mockStore{hits: map[string][]struct {
+		songID   string
+		dbOffset int
+	}{}}
 
 	n1, err := IndexSong(store, "song-123", data)
 	if err != nil {

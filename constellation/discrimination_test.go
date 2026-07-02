@@ -7,8 +7,8 @@ import (
 // TestMatch_differentSong_noMatch indexes one sine wave and attempts to match
 // a different sine wave — the two must NOT match after time-offset alignment.
 func TestMatch_differentSong_noMatch(t *testing.T) {
-	wavA := generateSineWAV(440, 3.0, 44100)  // A4 (440 Hz)
-	wavB := generateSineWAV(880, 3.0, 44100)  // A5 (880 Hz) — different song
+	wavA := generateSineWAV(440, 3.0, 44100) // A4 (440 Hz)
+	wavB := generateSineWAV(880, 3.0, 44100) // A5 (880 Hz) — different song
 
 	store := newSQLiteStore(t)
 

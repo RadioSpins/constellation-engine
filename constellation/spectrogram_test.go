@@ -18,13 +18,13 @@ func generateSineWAV(freqHz float64, durationSecs float64, sampleRate int) []byt
 	putU32LE(buf[4:], uint32(totalSize-8))
 	copy(buf[8:12], []byte("WAVE"))
 	copy(buf[12:16], []byte("fmt "))
-	putU32LE(buf[16:], 16)                    // chunk size
-	putU16LE(buf[20:], 1)                     // PCM
-	putU16LE(buf[22:], 1)                     // mono
-	putU32LE(buf[24:], uint32(sampleRate))    // sample rate
-	putU32LE(buf[28:], uint32(sampleRate*2))  // byte rate
-	putU16LE(buf[32:], 2)                     // block align
-	putU16LE(buf[34:], 16)                    // bits per sample
+	putU32LE(buf[16:], 16)                   // chunk size
+	putU16LE(buf[20:], 1)                    // PCM
+	putU16LE(buf[22:], 1)                    // mono
+	putU32LE(buf[24:], uint32(sampleRate))   // sample rate
+	putU32LE(buf[28:], uint32(sampleRate*2)) // byte rate
+	putU16LE(buf[32:], 2)                    // block align
+	putU16LE(buf[34:], 16)                   // bits per sample
 	copy(buf[36:40], []byte("data"))
 	putU32LE(buf[40:], uint32(dataSize))
 

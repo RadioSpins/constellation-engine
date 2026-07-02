@@ -25,11 +25,13 @@ func setupBenchSQLite(b *testing.B) *sql.DB {
 }
 
 // Production-representative benchmark (grounded against the measured live shape):
-//   ~500K rows, ~6K distinct hash values (~80x fan-in), ~25K query hashes.
+//
+//	~500K rows, ~6K distinct hash values (~80x fan-in), ~25K query hashes.
 //
 // Measured baselines (Apple M2 Pro, 12 cores, 16 GB RAM, 2026-06-04):
-//   BenchmarkMatchPath_SQLite_prodShape:  ~1.6 s/op   (matches the PRD's ~1.64 s)
-//   BenchmarkMatchPath_MemIndex_prodShape: ~6 ms/op   (~250x faster)
+//
+//	BenchmarkMatchPath_SQLite_prodShape:  ~1.6 s/op   (matches the PRD's ~1.64 s)
+//	BenchmarkMatchPath_MemIndex_prodShape: ~6 ms/op   (~250x faster)
 //
 // The SQLite path issues ~28 batched `hash IN (...)` scans against idx_fp_hash and
 // pays the full fan-in cross-product per match; the in-memory path is O(query-hash)
