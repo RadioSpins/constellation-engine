@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/fernandoania/constellation-engine/constellation"
-	"github.com/fernandoania/constellation-engine/store"
+	"github.com/RadioSpins/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/store"
 
 	_ "github.com/mattn/go-sqlite3"
 )

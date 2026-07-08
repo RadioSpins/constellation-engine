@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/fernandoania/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/constellation"
 )
 
 // chordWAV builds a mono 16-bit 44.1k WAV of summed sine partials — a crude

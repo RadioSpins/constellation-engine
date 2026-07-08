@@ -4,7 +4,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/fernandoania/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/constellation"
 )
 
 // loadMemIndex builds a MemIndexStore from a fresh in-memory SQLite DB after the

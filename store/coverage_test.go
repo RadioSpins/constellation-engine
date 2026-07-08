@@ -3,7 +3,7 @@ package store
 import (
 	"testing"
 
-	"github.com/fernandoania/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/constellation"
 )
 
 // TestBucketAnchorFrames_returnsWinningBucketFrames verifies that, given the same

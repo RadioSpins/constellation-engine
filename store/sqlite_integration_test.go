@@ -7,7 +7,7 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/fernandoania/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/constellation"
 	_ "github.com/mattn/go-sqlite3"
 )
 

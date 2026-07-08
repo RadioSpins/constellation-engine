@@ -6,7 +6,7 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/fernandoania/constellation-engine/constellation"
+	"github.com/RadioSpins/constellation-engine/constellation"
 )
 
 // buildFanInCorpus builds a production-shaped corpus: numRows postings spread over

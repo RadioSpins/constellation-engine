@@ -1,4 +1,4 @@
-module github.com/fernandoania/constellation-engine
+module github.com/RadioSpins/constellation-engine
 
 go 1.21
 

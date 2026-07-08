@@ -1,6 +1,6 @@
 package store
 
-import "github.com/fernandoania/constellation-engine/constellation"
+import "github.com/RadioSpins/constellation-engine/constellation"
 
 // Store defines the interface for fingerprint hash persistence.
 type Store interface {
