@@ -2,6 +2,7 @@ package constellation
 
 import (
 	"fmt"
+	"math"
 	"testing"
 )
 
@@ -144,6 +145,45 @@ func TestMatch_belowThreshold(t *testing.T) {
 	}
 	if result != nil {
 		t.Fatalf("expected nil result for low confidence, got %+v", result)
+	}
+}
+
+func TestMatchAtThresholdReturnsCandidateBelowLegacyFloor(t *testing.T) {
+	wav := generateSineWAV(1000, 1.0, 44100)
+	hashes, err := ExtractHashes(wav)
+	if err != nil || len(hashes) < 8 {
+		t.Fatalf("ExtractHashes: hashes=%d err=%v", len(hashes), err)
+	}
+
+	matched := max(1, int(float64(len(hashes))*0.15))
+	store := alignedMockStore(hashes[:matched], "song-low-positive", 100)
+
+	result, err := MatchAtThreshold(store, wav, 0.12)
+	if err != nil {
+		t.Fatalf("MatchAtThreshold: %v", err)
+	}
+	if result == nil {
+		t.Fatal("expected the 0.12 policy to surface a sub-0.20 candidate")
+	}
+	if result.Confidence < 0.12 || result.Confidence >= 0.20 {
+		t.Fatalf("confidence=%f, want [0.12,0.20)", result.Confidence)
+	}
+
+	legacy, err := Match(store, wav)
+	if err != nil {
+		t.Fatalf("Match: %v", err)
+	}
+	if legacy != nil {
+		t.Fatalf("legacy Match must retain the 0.20 default, got %+v", legacy)
+	}
+}
+
+func TestMatchAtThresholdRejectsInvalidThreshold(t *testing.T) {
+	for _, threshold := range []float64{-0.01, 0, 1.01, math.NaN(), math.Inf(1)} {
+		_, err := MatchAtThreshold(&mockStore{}, generateSineWAV(1000, 1, 44100), threshold)
+		if err == nil {
+			t.Fatalf("threshold %v: expected validation error", threshold)
+		}
 	}
 }
 

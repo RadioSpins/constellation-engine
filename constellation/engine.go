@@ -71,6 +71,16 @@ type CoverageStore interface {
 // Returns nil (no error) when no song clears the confidence threshold or when an
 // enabled false-positive gate rejects the candidate.
 func Match(store Store, wavData []byte) (*MatchResult, error) {
+	return MatchAtThreshold(store, wavData, minConfidence)
+}
+
+// MatchAtThreshold queries the store for the best-matching song and applies the
+// caller-provided confidence threshold before the false-positive gates.
+func MatchAtThreshold(store Store, wavData []byte, threshold float64) (*MatchResult, error) {
+	if math.IsNaN(threshold) || math.IsInf(threshold, 0) || threshold <= 0 || threshold > 1 {
+		return nil, fmt.Errorf("match threshold must be finite and in (0,1]: %v", threshold)
+	}
+
 	// Resolve gates once so the coverage cost is only paid when the coverage gate
 	// is actually active (see matchInternal).
 	gates := gatesFromEnv()
@@ -80,7 +90,7 @@ func Match(store Store, wavData []byte) (*MatchResult, error) {
 		return nil, err
 	}
 
-	if result.Confidence < minConfidence {
+	if result.Confidence < threshold {
 		return nil, nil
 	}
 
